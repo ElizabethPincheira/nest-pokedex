@@ -1,0 +1,16 @@
+
+
+# DOCKER-COMPOSE ES UNA HERRAMIENTA!
+
+version: '3' # esta es la version de docker-compose que vamos a usar
+
+services:
+  db:
+    image: mongo:7  # esta es la imagen de mongo que vamos a usar. Caja que tiene todo lo que necesitamos para correr MongoDB
+    restart: always
+    ports:
+      - 27018:27017
+    environment:
+      MONGODB_DATABASE: nest-pokemon
+    volumes:
+      - ./mongo:/data/db
