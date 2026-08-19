@@ -16,5 +16,8 @@ import { Pokemon, PokemonSchema } from './entities/pokemon.entity';
       } //Acá se colocan mas modelos o entidades si se quiere, por eso es un arreglo
     ])
   ],
+  exports:[
+    MongooseModule
+  ]
 })
 export class PokemonModule { }

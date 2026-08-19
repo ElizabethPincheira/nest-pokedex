@@ -5,6 +5,7 @@ import { Pokemon } from './entities/pokemon.entity';
 
 import { CreatePokemonDto } from './dto/create-pokemon.dto';
 import { UpdatePokemonDto } from './dto/update-pokemon.dto';
+import { PaginationDto } from 'src/common/dto/pagination.dto';
 
 @Injectable()
 export class PokemonService {
@@ -36,8 +37,17 @@ export class PokemonService {
     }
   }
 
-  findAll() {
-    return `This action returns all pokemon (findAll())`;
+  findAll(paginationDto: PaginationDto) {
+
+    const { limit=10, offset=0 } = paginationDto
+
+    return this.PokemonModel.find()
+      .limit ( limit )
+      .skip ( offset )
+      .sort ({
+        no: 1
+      })
+      .select('-__v')
   }
 
   async findOne(term: string) {
@@ -94,8 +104,8 @@ export class PokemonService {
     const result = await this.PokemonModel.findByIdAndDelete(id)
     */
 
-    const { deletedCount } = await this.PokemonModel.deleteOne({_id:id});
-    if(deletedCount === 0)
+    const { deletedCount } = await this.PokemonModel.deleteOne({ _id: id });
+    if (deletedCount === 0)
       throw new BadRequestException(`Pokemon whith id "${id}" not found `)
     return;
 
