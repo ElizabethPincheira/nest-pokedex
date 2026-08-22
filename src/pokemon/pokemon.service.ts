@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model } from 'mongoose';
 import { Pokemon } from './entities/pokemon.entity';
@@ -10,13 +11,18 @@ import { PaginationDto } from 'src/common/dto/pagination.dto';
 @Injectable()
 export class PokemonService {
 
+  private defaultLimit: number;
+
   //preguntar a Nexo por este constructor (se injecto el modelo al servicio)
   //se agrego este cntructor que usa el model de mongoose
 
   constructor(
     @InjectModel(Pokemon.name)
     private readonly PokemonModel: Model<Pokemon>,
-  ) { }
+    private readonly configService: ConfigService
+  ) {
+    this.defaultLimit = configService.get<number>('defaultLimit')!;
+   }
 
   //preguntar a Nexo por coomo se agrega a la bd
   //se agrego este cntructor que usa el model de mongoose
@@ -39,7 +45,7 @@ export class PokemonService {
 
   findAll(paginationDto: PaginationDto) {
 
-    const { limit=10, offset=0 } = paginationDto
+    const { limit = this.defaultLimit, offset=0 } = paginationDto
 
     return this.PokemonModel.find()
       .limit ( limit )
